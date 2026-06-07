@@ -130,6 +130,32 @@
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(0,0,0,0.06);
         }
+        /* Hero floating orbs */
+        @keyframes float-1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -40px) scale(1.05); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+        @keyframes float-2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(-40px, 30px) scale(0.95); }
+            66% { transform: translate(25px, -25px) scale(1.05); }
+        }
+        @keyframes float-3 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(20px, 30px) scale(1.08); }
+        }
+        .hero-orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(60px);
+            opacity: 0.12;
+            pointer-events: none;
+            will-change: transform;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-orb { animation: none !important; }
+        }
     </style>
 </head>
 <body class="bg-surface text-on-surface antialiased font-body-md overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
@@ -168,8 +194,12 @@
 
 <main>
 <!-- Hero Section -->
-<section class="pt-24 pb-20 md:pt-40 md:pb-32 px-margin-mobile md:px-section-padding-desktop max-w-container-max mx-auto text-center relative">
-<div class="fade-in-up">
+<section class="pt-24 pb-20 md:pt-40 md:pb-32 px-margin-mobile md:px-section-padding-desktop max-w-container-max mx-auto text-center relative overflow-hidden">
+<!-- Floating orbs -->
+<div class="hero-orb bg-primary-container w-[300px] h-[300px] md:w-[500px] md:h-[500px] -top-20 -right-20 md:-right-40" style="animation: float-1 20s ease-in-out infinite;"></div>
+<div class="hero-orb bg-secondary-container w-[200px] h-[200px] md:w-[350px] md:h-[350px] top-40 -left-16 md:-left-32" style="animation: float-2 25s ease-in-out infinite;"></div>
+<div class="hero-orb bg-primary-fixed w-[150px] h-[150px] md:w-[250px] md:h-[250px] bottom-40 right-10 md:right-20" style="animation: float-3 18s ease-in-out infinite;"></div>
+<div class="fade-in-up relative z-10">
     <h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface mb-6 mx-auto leading-tight">
         AIで、ビジネスの<br class="hidden md:block"/>未来を形にする。
     </h1>
