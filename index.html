@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kuroda Shunya | AI導入・業務改善コンサルタント</title>
+<meta name="description" content="Google Cloud認定資格13冠のエンジニアが、AI導入支援・業務改善アプリ開発をワンストップで提供。まずは無料相談から。"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#73777c",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#adc7ff",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "outline-variant": "#c1c6d6",
+                    "on-error-container": "#93000a",
+                    "on-background": "#191c1d",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-container": "#edeeef",
+                    "tertiary": "#5a5e63",
+                    "on-tertiary-fixed": "#181c20",
+                    "on-tertiary-fixed-variant": "#43474c",
+                    "on-secondary-fixed": "#001a41",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "inverse-surface": "#2e3132",
+                    "primary": "#005bbf",
+                    "outline": "#727785",
+                    "error-container": "#ffdad6",
+                    "surface-container-low": "#f3f4f5",
+                    "on-primary-container": "#ffffff",
+                    "surface": "#f8f9fa",
+                    "tertiary-fixed": "#dfe3e8",
+                    "primary-container": "#1a73e8",
+                    "surface-dim": "#d9dadb",
+                    "on-surface-variant": "#414754",
+                    "background": "#f8f9fa",
+                    "surface-variant": "#e1e3e4",
+                    "secondary-container": "#4d8efe",
+                    "secondary": "#005ac1",
+                    "surface-container-high": "#e7e8e9",
+                    "primary-fixed": "#d8e2ff",
+                    "on-secondary-fixed-variant": "#004494",
+                    "primary-fixed-dim": "#adc7ff",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#c3c7cc",
+                    "on-tertiary-container": "#ffffff",
+                    "secondary-fixed": "#d8e2ff",
+                    "on-tertiary": "#ffffff",
+                    "on-surface": "#191c1d",
+                    "on-primary-fixed": "#001a41",
+                    "on-primary-fixed-variant": "#004493",
+                    "on-error": "#ffffff",
+                    "surface-tint": "#005bc0",
+                    "surface-bright": "#f8f9fa",
+                    "on-secondary-container": "#00285c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "section-padding-desktop": "120px",
+                    "unit": "8px",
+                    "container-max": "1200px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "label-sm": ["JetBrains Mono"],
+                    "display-lg-mobile": ["Hanken Grotesk"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["13px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "500"}],
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Mobile menu */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .mobile-menu.open {
+            max-height: 300px;
+        }
+        /* Cert badge animation */
+        .cert-badge {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .cert-badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased font-body-md overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+
+<!-- Navigation -->
+<nav class="w-full top-0 sticky bg-surface/95 backdrop-blur-sm border-b border-outline-variant z-50">
+<div class="flex justify-between items-center h-20 px-margin-mobile md:px-section-padding-desktop max-w-container-max mx-auto">
+    <!-- Brand -->
+    <a class="font-headline-md text-[22px] md:text-headline-md font-bold text-primary tracking-tight" href="#">
+        Kuroda Shunya
+    </a>
+    <!-- Links (Desktop) -->
+    <div class="hidden md:flex items-center space-x-8">
+        <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#services">Services</a>
+        <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#career">Career</a>
+        <a class="inline-flex items-center justify-center font-label-sm text-label-sm uppercase bg-primary-container text-on-primary-container px-6 py-2.5 rounded-[9999px] hover:bg-primary transition-colors duration-200" href="https://docs.google.com/forms/d/e/1FAIpQLSfgZa6sICgXPsH_ceLQQON1U-JFZxRYvtZp_ERBWShhTUcGPw/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">
+            無料相談
+        </a>
+    </div>
+    <!-- Mobile Menu Toggle -->
+    <button id="mobile-menu-btn" class="md:hidden text-on-surface-variant p-2" aria-label="メニューを開く">
+        <span class="material-symbols-outlined">menu</span>
+    </button>
+</div>
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="mobile-menu md:hidden border-t border-outline-variant bg-surface">
+    <div class="flex flex-col px-margin-mobile py-4 space-y-4">
+        <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#services">Services</a>
+        <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#career">Career</a>
+        <a class="inline-flex items-center justify-center font-label-sm text-label-sm uppercase bg-primary-container text-on-primary-container px-6 py-2.5 rounded-[9999px] hover:bg-primary transition-colors" href="https://docs.google.com/forms/d/e/1FAIpQLSfgZa6sICgXPsH_ceLQQON1U-JFZxRYvtZp_ERBWShhTUcGPw/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">
+            無料相談はこちら
+        </a>
+    </div>
+</div>
+</nav>
+
+<main>
+<!-- Hero Section -->
+<section class="pt-24 pb-20 md:pt-40 md:pb-32 px-margin-mobile md:px-section-padding-desktop max-w-container-max mx-auto text-center relative">
+<div class="fade-in-up">
+    <h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface mb-6 mx-auto leading-tight">
+        AIで、ビジネスの<br class="hidden md:block"/>未来を形にする。
+    </h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-10">
+        <span class="text-on-surface font-semibold">Google Partner Top Engineer 2026</span> 受賞。<br class="hidden md:block"/>
+        AI導入から業務改善アプリ開発まで、ワンストップで支援します。<br class="hidden md:block"/>
+        まずは1時間の無料相談から、お気軽にどうぞ。
+    </p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a class="w-full sm:w-auto inline-flex justify-center items-center font-label-sm text-label-sm uppercase bg-primary-container text-on-primary-container px-8 py-4 rounded-[9999px] hover:bg-primary transition-colors duration-200 group" href="https://docs.google.com/forms/d/e/1FAIpQLSfgZa6sICgXPsH_ceLQQON1U-JFZxRYvtZp_ERBWShhTUcGPw/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">
+            無料相談を予約する
+            <span class="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform" style="font-size: 18px;">arrow_forward</span>
+        </a>
+    </div>
+</div>
+<!-- Hero Image -->
+<div class="mt-20 w-full h-[300px] md:h-[500px] rounded-2xl overflow-hidden border border-outline-variant relative fade-in-up" style="transition-delay: 0.2s;">
+    <img alt="AI技術とクラウドのコンセプトイメージ" class="w-full h-full object-cover opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJvpWaMbTux8kiGTtjgMQr7ZWMt7LNyV-BVwnd2tI95p35ZAEo9nZr_hY4hgITZRkqcSSJrBbV59IZGBvEmI7aKNbZIZNxlrOfNcov4h9Bchv4M41tMVLqXn9-HQHWPOfqKRX0x97K3Lia4TT8P0VeiLRFH3aZ5dynI4CMprgmDAkhNCkj7OSxgUJTfyYMGpk6ylmJSG-4BLC-BpEvQuEe8eXJu6sAMWB9epL7XTd2Az1d5FHK27JFFUSeQlsd3UdCdx4eIW9Y3bM"/>
+</div>
+</section>
+
+<!-- Services Section -->
+<section class="py-20 md:py-section-padding-desktop px-margin-mobile md:px-section-padding-desktop bg-surface-container-low border-t border-outline-variant" id="services">
+<div class="max-w-container-max mx-auto">
+    <div class="mb-16 md:mb-24 fade-in-up">
+        <h2 class="font-headline-md text-headline-md text-on-surface mb-4">Services</h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+            課題のヒアリングから開発・運用まで、一気通貫でサポートします。
+        </p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+        <!-- Card 1: 無料相談 -->
+        <div class="bg-surface-container-lowest border border-outline-variant p-8 rounded-xl hover:border-primary hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300 group fade-in-up relative overflow-hidden" style="transition-delay: 0.1s;">
+            <div class="absolute top-0 right-0 bg-primary-container text-on-primary-container font-label-sm text-label-sm uppercase px-4 py-1.5 rounded-bl-xl">
+                FREE
+            </div>
+            <div class="w-12 h-12 rounded-[9999px] bg-surface-container-low flex items-center justify-center mb-6 group-hover:bg-primary-fixed transition-colors">
+                <span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">forum</span>
+            </div>
+            <h3 class="font-body-lg text-body-lg font-semibold text-on-surface mb-3">無料相談（1時間）</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-5">
+                まずはお気軽にご相談ください。現状の課題やご要望をヒアリングし、AI活用や業務改善の方向性を一緒に整理します。
+            </p>
+            <a class="inline-flex items-center font-label-sm text-label-sm text-primary hover:text-primary-container transition-colors group/link" href="https://docs.google.com/forms/d/e/1FAIpQLSfgZa6sICgXPsH_ceLQQON1U-JFZxRYvtZp_ERBWShhTUcGPw/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">
+                相談を予約する
+                <span class="material-symbols-outlined ml-1 group-hover/link:translate-x-1 transition-transform" style="font-size: 16px;">arrow_forward</span>
+            </a>
+        </div>
+        <!-- Card 2: アプリ・ツール開発 -->
+        <div class="bg-surface-container-lowest border border-outline-variant p-8 rounded-xl hover:border-primary hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300 group fade-in-up" style="transition-delay: 0.2s;">
+            <div class="w-12 h-12 rounded-[9999px] bg-surface-container-low flex items-center justify-center mb-6 group-hover:bg-primary-fixed transition-colors">
+                <span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">code</span>
+            </div>
+            <h3 class="font-body-lg text-body-lg font-semibold text-on-surface mb-3">アプリ・ツール開発</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                業務課題に合わせたWebアプリケーションや自動化ツールを開発。Google Cloudやスプレッドシート連携など、既存の業務フローに自然に統合します。
+            </p>
+        </div>
+        <!-- Card 3: AI導入支援 -->
+        <div class="bg-surface-container-lowest border border-outline-variant p-8 rounded-xl hover:border-primary hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300 group fade-in-up" style="transition-delay: 0.3s;">
+            <div class="w-12 h-12 rounded-[9999px] bg-surface-container-low flex items-center justify-center mb-6 group-hover:bg-primary-fixed transition-colors">
+                <span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">psychology</span>
+            </div>
+            <h3 class="font-body-lg text-body-lg font-semibold text-on-surface mb-3">AI導入支援</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                生成AIやMLモデルの業務活用を支援。適切なモデル選定から実装、社内展開まで、実運用に耐える形でのAI導入をサポートします。
+            </p>
+        </div>
+        <!-- Card 4: 保守・運用サポート -->
+        <div class="bg-surface-container-lowest border border-outline-variant p-8 rounded-xl hover:border-primary hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300 group fade-in-up" style="transition-delay: 0.4s;">
+            <div class="w-12 h-12 rounded-[9999px] bg-surface-container-low flex items-center justify-center mb-6 group-hover:bg-primary-fixed transition-colors">
+                <span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">shield</span>
+            </div>
+            <h3 class="font-body-lg text-body-lg font-semibold text-on-surface mb-3">保守・運用サポート</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                開発したアプリやツールの安定稼働を継続的にサポート。機能追加や改修、トラブル対応まで、運用フェーズも安心してお任せいただけます。
+            </p>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- Career Section -->
+<section class="py-20 md:py-section-padding-desktop px-margin-mobile md:px-section-padding-desktop max-w-container-max mx-auto border-t border-outline-variant" id="career">
+<div class="mb-16 md:mb-24 fade-in-up">
+    <h2 class="font-headline-md text-headline-md text-on-surface mb-4">Experience</h2>
+    <p class="font-body-lg text-body-lg text-on-surface-variant">経歴</p>
+</div>
+<div class="max-w-3xl ml-4 md:ml-8 border-l border-outline-variant fade-in-up">
+    <!-- Timeline Item 1 -->
+    <div class="relative pl-8 pb-16">
+        <div class="absolute -left-[5px] top-1.5 w-[9px] h-[9px] rounded-full bg-primary ring-4 ring-surface"></div>
+        <div class="font-label-sm text-label-sm text-primary mb-2">2025 - Present</div>
+        <h3 class="font-body-lg text-body-lg font-semibold text-on-surface mb-2">フリーランス / 業務改善アプリ開発</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant">
+            企業の業務課題に対し、Google CloudやAI技術を活用した業務改善アプリケーションの企画・開発を提供。生成AIの導入支援から、Webアプリ・自動化ツールの開発まで、一気通貫で対応。
+        </p>
+    </div>
+    <!-- Timeline Item 2 -->
+    <div class="relative pl-8 pb-16">
+        <div class="absolute -left-[5px] top-1.5 w-[9px] h-[9px] rounded-full bg-outline-variant ring-4 ring-surface"></div>
+        <div class="font-label-sm text-label-sm text-tertiary mb-2">2022 - 2025</div>
+        <h3 class="font-body-lg text-body-lg font-semibold text-on-surface mb-2">Googleベンダー企業 / クラウドエンジニア</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant">
+            Google Cloudの構築・導入支援に従事。インフラ設計からセキュリティ、データ基盤の構築まで幅広く担当し、多数のGoogle Cloud認定資格を取得。
+        </p>
+    </div>
+    <!-- Certifications -->
+    <div class="relative pl-8">
+        <div class="absolute -left-[5px] top-1.5 w-[9px] h-[9px] rounded-full bg-primary ring-4 ring-surface"></div>
+        <div class="font-label-sm text-label-sm text-primary mb-2">Certifications & Awards</div>
+        <h3 class="font-body-lg text-body-lg font-semibold text-on-surface mb-6">受賞・専門資格</h3>
+
+        <!-- Award Card -->
+        <div class="border border-primary/30 bg-primary-fixed/10 rounded-xl p-6 mb-8 flex items-start gap-4">
+            <div class="w-14 h-14 rounded-xl bg-primary-container/15 flex items-center justify-center flex-shrink-0">
+                <span class="material-symbols-outlined text-primary" style="font-size: 32px; font-variation-settings: 'FILL' 1;">emoji_events</span>
+            </div>
+            <div>
+                <div class="font-label-sm text-label-sm uppercase text-primary tracking-widest mb-1">Award</div>
+                <div class="font-body-lg text-[20px] font-bold text-on-surface leading-tight mb-1" style="font-family: 'Hanken Grotesk';">
+                    Google Partner Top Engineer 2026
+                </div>
+                <div class="font-body-md text-body-md text-on-surface-variant">
+                    Googleパートナー企業において技術力・貢献度で選出されるトップエンジニア賞を受賞
+                </div>
+            </div>
+        </div>
+
+        <!-- Google Certs - Accordion -->
+        <div class="border border-outline-variant rounded-xl overflow-hidden">
+            <button id="certs-toggle" class="w-full flex items-center justify-between p-5 bg-surface-container-lowest hover:bg-surface-container-low transition-colors text-left" aria-expanded="false">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary" style="font-size: 20px; font-variation-settings: 'FILL' 1;">verified</span>
+                    <span class="font-body-md font-semibold text-on-surface">Google 認定資格 13冠</span>
+                    <span class="font-label-sm text-label-sm text-on-surface-variant">(2025年時点)</span>
+                </div>
+                <span id="certs-arrow" class="material-symbols-outlined text-on-surface-variant transition-transform duration-300" style="font-size: 20px;">expand_more</span>
+            </button>
+            <div id="certs-list" class="overflow-hidden transition-all duration-300" style="max-height: 0;">
+                <ul class="font-body-md text-body-md text-on-surface-variant space-y-2 px-5 pb-5 pt-2">
+                    <li class="flex items-center py-1">
+                        <span class="material-symbols-outlined text-primary/60 mr-3 flex-shrink-0" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span>
+                        Generative AI Leader
+                    </li>
+                    <li class="flex items-center py-1">
+                        <span class="material-symbols-outlined text-primary/60 mr-3 flex-shrink-0" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span>
+                        Professional Cloud Architect
+                    </li>
+                    <li class="flex items-center py-1">
+                        <span class="material-symbols-outlined text-primary/60 mr-3 flex-shrink-0" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span>
+                        Professional Machine Learning Engineer
+                    </li>
+                    <li class="flex items-center py-1">
+                        <span class="material-symbols-outlined text-primary/60 mr-3 flex-shrink-0" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span>
+                        Professional Cloud Developer
+                    </li>
+                    <li class="flex items-center py-1">
+                        <span class="material-symbols-outlined text-primary/60 mr-3 flex-shrink-0" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span>
+                        Professional Data Engineer
+                    </li>
+                    <li class="flex items-center py-1">
+                        <span class="material-symbols-outlined text-primary/60 mr-3 flex-shrink-0" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span>
+                        Professional Cloud Security Engineer
+                    </li>
+                    <li class="flex items-center py-1">
+                        <span class="material-symbols-outlined text-primary/60 mr-3 flex-shrink-0" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span>
+                        Professional Cloud DevOps Engineer
+                    </li>
+                    <li class="flex items-center py-1">
+                        <span class="material-symbols-outlined text-primary/60 mr-3 flex-shrink-0" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span>
+                        Professional Cloud Network Engineer
+                    </li>
+                    <li class="flex items-center py-1">
+                        <span class="material-symbols-outlined text-primary/60 mr-3 flex-shrink-0" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span>
+                        Professional Cloud Database Engineer
+                    </li>
+                    <li class="flex items-center py-1">
+                        <span class="material-symbols-outlined text-primary/60 mr-3 flex-shrink-0" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span>
+                        Professional Google Workspace Administrator
+                    </li>
+                    <li class="flex items-center py-1">
+                        <span class="material-symbols-outlined text-primary/60 mr-3 flex-shrink-0" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span>
+                        Associate Cloud Engineer
+                    </li>
+                    <li class="flex items-center py-1">
+                        <span class="material-symbols-outlined text-primary/60 mr-3 flex-shrink-0" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span>
+                        Cloud Digital Leader
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="w-full py-16 bg-surface-container-low border-t border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter px-margin-mobile md:px-section-padding-desktop max-w-container-max mx-auto">
+    <!-- Brand & Copyright -->
+    <div class="flex flex-col space-y-4">
+        <span class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">Kuroda Shunya</span>
+        <span class="font-label-sm text-label-sm text-tertiary">
+            © 2025 Kuroda Shunya. All rights reserved.
+        </span>
+    </div>
+    <!-- Links -->
+    <div class="flex flex-wrap md:justify-end gap-x-8 gap-y-4 mt-8 md:mt-0 items-center">
+        <a class="font-label-sm text-label-sm uppercase text-secondary hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfgZa6sICgXPsH_ceLQQON1U-JFZxRYvtZp_ERBWShhTUcGPw/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">Contact</a>
+    </div>
+</div>
+</footer>
+
+<!-- Scripts -->
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Intersection Observer for fade-in
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.fade-in-up').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('open');
+                const icon = menuBtn.querySelector('.material-symbols-outlined');
+                icon.textContent = mobileMenu.classList.contains('open') ? 'close' : 'menu';
+            });
+            // Close menu on link click
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('open');
+                    menuBtn.querySelector('.material-symbols-outlined').textContent = 'menu';
+                });
+            });
+        }
+        // Certs accordion toggle
+        const certsToggle = document.getElementById('certs-toggle');
+        const certsList = document.getElementById('certs-list');
+        const certsArrow = document.getElementById('certs-arrow');
+        if (certsToggle && certsList) {
+            certsToggle.addEventListener('click', () => {
+                const isOpen = certsList.style.maxHeight !== '0px';
+                certsList.style.maxHeight = isOpen ? '0px' : certsList.scrollHeight + 'px';
+                certsArrow.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+                certsToggle.setAttribute('aria-expanded', !isOpen);
+            });
+        }
+    });
+</script>
+</body></html>
